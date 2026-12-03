@@ -63,7 +63,7 @@ func TestPart1(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		got := countSquares(parseGrid(tt.input))
+		got := countSquaresV2(parseGrid(tt.input))
 		if got != tt.want {
 			t.Errorf("got %d, want %d", got, tt.want)
 		}
