@@ -42,7 +42,7 @@ func main() {
 	}
 
 	rows, cols := len(grid), len(grid[0])
-	fmt.Println("grid size: ", rows, "x", cols)
+	fmt.Println("grid size:", rows, "x", cols)
 
 	fmt.Println("Part 1:", part1(grid))
 	fmt.Println("Part 2:", part2(grid))
@@ -58,6 +58,9 @@ func part2(grid [][]bool) int {
 }
 
 // part 1 logic
+
+// this version is a slower version of the function
+// initial try before re-attempting
 func countSquares(grid [][]bool) int {
 	total := 0
 
@@ -90,6 +93,7 @@ func countSquares(grid [][]bool) int {
 	return total
 }
 
+// more performant version of countSquares
 func countSquaresV2(grid [][]bool) int {
 	total := 0
 	var cols []int
@@ -144,7 +148,7 @@ func countRotatedSquares(grid [][]bool) int {
 	for i := range len(trees) {
 		for j := i + 1; j < len(trees); j++ {
 			//check if compared points are a valid diagonal and in the subright quadrant
-			if !((isSubrightQuad(trees[i], trees[j])) && isValidDiag(trees[i], trees[j])) {
+			if !((isDownRightQuad(trees[i], trees[j])) && isValidDiag(trees[i], trees[j])) {
 				continue
 			}
 			//check if the compared points have a valid opposite diagonal
@@ -153,7 +157,7 @@ func countRotatedSquares(grid [][]bool) int {
 				continue
 			}
 
-			//check if opposite end points are in the tree list
+			//check if opposite points are valid on the grid
 			if grid[a.r][a.c] && grid[b.r][b.c] {
 				total++
 			}
@@ -171,7 +175,7 @@ func isValidDiag(p1, p2 point) bool {
 	return (dr+dc)%2 == 0
 }
 
-func isSubrightQuad(p1, p2 point) bool {
+func isDownRightQuad(p1, p2 point) bool {
 	return (p2.r > p1.r) && (p2.c >= p1.c)
 }
 
