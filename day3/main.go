@@ -1,7 +1,6 @@
 package main
 
 import (
-	//"bufio"
 	"fmt"
 	"log"
 	"os"
@@ -55,7 +54,7 @@ func part1(grid [][]bool) int {
 }
 
 func part2(grid [][]bool) int {
-	return 0
+	return countRotatedSquares(grid)
 }
 
 func countSquares(grid [][]bool) int {
@@ -119,4 +118,66 @@ func countSquaresV2(grid [][]bool) int {
 		}
 	}
 	return total
+}
+
+type point struct{ r, c int }
+
+func findTrees(grid [][]bool) []point {
+	var trees []point
+	for r := range grid {
+		for c, tree := range grid[r] {
+			if tree {
+				trees = append(trees, point{r, c})
+			}
+		}
+	}
+	return trees
+}
+
+func countRotatedSquares(grid [][]bool) int {
+	total := 0
+	gridLen := len(grid)
+	trees := findTrees(grid)
+
+	for i := range len(trees) {
+		for j := i + 1; j < len(trees); j++ {
+			//check if compared points are a valid diagonal and in the subright quadrant
+			if !((isSubrightQuad(trees[i], trees[j])) && isValidDiag(trees[i], trees[j])) {
+				continue
+			}
+			//check if the compared points have a valid opposite diagonal
+			a, b := calcOppEnds(trees[i], trees[j])
+			if !(isValidSetOfPoints(a, b, gridLen)) {
+				continue
+			}
+
+			//check if opposite end points are in the tree list
+			if grid[a.r][a.c] && grid[b.r][b.c] {
+				total++
+			}
+		}
+	}
+	return total
+}
+
+func calcDelta(p1, p2 point) (dr, dc int) {
+	return p2.r - p1.r, p2.c - p1.c
+}
+
+func isValidDiag(p1, p2 point) bool {
+	dr, dc := calcDelta(p1, p2)
+	return (dr+dc)%2 == 0
+}
+
+func isSubrightQuad(p1, p2 point) bool {
+	return (p2.r > p1.r) && (p2.c >= p1.c)
+}
+
+func isValidSetOfPoints(p1, p2 point, gLen int) bool {
+	return (p1.c >= 0 && p1.c < gLen) && (p1.r >= 0 && p1.r < gLen) && (p2.c >= 0 && p2.c < gLen) && (p2.r >= 0 && p2.r < gLen)
+}
+
+func calcOppEnds(p1, p2 point) (point, point) {
+	dr, dc := calcDelta(p1, p2)
+	return point{(p1.r + (dr-dc)/2), (p1.c + (dr+dc)/2)}, point{(p1.r + (dr+dc)/2), (p1.c + (dc-dr)/2)}
 }
