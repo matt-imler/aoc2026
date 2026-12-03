@@ -92,13 +92,14 @@ func countSquares(grid [][]bool) int {
 
 func countSquaresV2(grid [][]bool) int {
 	total := 0
+	var cols []int
 
 	for i := range grid {
 		if i == len(grid)-1 {
 			continue
 		}
 
-		cols := []int{}
+		cols = cols[:0]
 		for j, tree := range grid[i] {
 			if tree {
 				cols = append(cols, j)

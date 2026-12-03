@@ -1,6 +1,8 @@
 package main
 
-import "testing"
+import (
+	"testing"
+)
 
 func TestPart1(t *testing.T) {
 	tests := []struct {
@@ -70,4 +72,22 @@ func TestPart1(t *testing.T) {
 
 func TestPart2(t *testing.T) {
 
+}
+
+func BenchmarkCount(b *testing.B) {
+	grid, err := readGrid("input.txt")
+	if err != nil {
+		b.Fatal(err)
+	}
+
+	b.Run("V1", func(b *testing.B) {
+		for b.Loop() {
+			countSquares(grid)
+		}
+	})
+	b.Run("V2", func(b *testing.B) {
+		for b.Loop() {
+			countSquaresV2(grid)
+		}
+	})
 }
