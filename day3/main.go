@@ -57,6 +57,7 @@ func part2(grid [][]bool) int {
 	return countRotatedSquares(grid)
 }
 
+// part 1 logic
 func countSquares(grid [][]bool) int {
 	total := 0
 
@@ -120,6 +121,7 @@ func countSquaresV2(grid [][]bool) int {
 	return total
 }
 
+// part 2 logic
 type point struct{ r, c int }
 
 func findTrees(grid [][]bool) []point {
