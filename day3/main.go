@@ -51,7 +51,7 @@ func main() {
 }
 
 func part1(grid [][]bool) int {
-	return 0
+	return countSquares(grid)
 }
 
 func part2(grid [][]bool) int {
@@ -64,6 +64,9 @@ func countSquares(grid [][]bool) int {
 	for i := range grid {
 		dSlice := []int{}
 
+		if i == len(grid)-1 {
+			continue
+		}
 		for j := range grid[i] {
 			if grid[i][j] {
 				for k := j + 1; k < len(grid[i]); k++ {
@@ -72,11 +75,15 @@ func countSquares(grid [][]bool) int {
 					}
 				}
 				for _, d := range dSlice {
+					if i+d >= len(grid) {
+						break
+					}
 					if grid[i+d][j] && grid[i+d][j+d] {
 						total++
 					}
 				}
 			}
+			dSlice = nil
 		}
 	}
 
