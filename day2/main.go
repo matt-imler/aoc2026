@@ -19,9 +19,57 @@ func main() {
 }
 
 func part1(input string) int {
-	return 0
+	return countDistance(input)
 }
 
 func part2(input string) int {
-	return 0
+	return countDistance(reorderInput(input))
+}
+
+func countDistance(input string) int {
+	currentPosition := 0
+	totalDistance := 0
+
+	const colors = "roygbv"
+
+	for _, c := range input {
+		val := strings.IndexByte(colors, byte(c))
+
+		totalDistance += distance(currentPosition, val)
+
+		currentPosition = val
+	}
+
+	return totalDistance
+}
+
+func distance(current, target int) int {
+	if current >= target {
+		return 6 - current + target
+	}
+	return target - current
+}
+
+func reorderInput(input string) string {
+	mapCount := make(map[rune]int)
+
+	var sb strings.Builder
+
+	order := "rvbgyo"
+
+	for _, c := range input {
+		mapCount[c]++
+	}
+
+	for _, c := range order {
+		n := mapCount[c]
+
+		//sb.WriteString(strings.Repeat(string(c), n))
+		// or
+		for range n {
+			sb.WriteRune(c)
+		}
+	}
+
+	return sb.String()
 }
