@@ -87,38 +87,3 @@ func retProduct(cSlice []int, nMult int) (int, error) {
 	}
 	return product, nil
 }
-
-/*
-	//take in inputs and make the counts hashmap
-	ids := strings.Fields(input)
-	counts := make(map[int]int)
-
-	//increment the count values for ids
-	for _, s := range ids {
-		id, err := strconv.Atoi(s)
-		if err != nil {
-			panic(err)
-		}
-		counts[id]++
-	}
-
-	//fill a new slice with just the count values
-	keys := []int{}
-	for id := range counts {
-		keys = append(keys, id)
-	}
-
-	sort.Slice(keys, func(i int, j int) bool {
-		return counts[keys[i]] > counts[keys[j]]
-	})
-
-	product := 1
-	nmult := 3
-	for _, id := range keys[:nmult] {
-		product *= id
-	}
-
-	fmt.Println(product)
-
-	return product
-*/
