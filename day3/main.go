@@ -51,7 +51,7 @@ func main() {
 }
 
 func part1(grid [][]bool) int {
-	return countSquares(grid)
+	return countSquaresV2(grid)
 }
 
 func part2(grid [][]bool) int {
@@ -87,5 +87,35 @@ func countSquares(grid [][]bool) int {
 		}
 	}
 
+	return total
+}
+
+func countSquaresV2(grid [][]bool) int {
+	total := 0
+
+	for i := range grid {
+		if i == len(grid)-1 {
+			continue
+		}
+
+		cols := []int{}
+		for j, tree := range grid[i] {
+			if tree {
+				cols = append(cols, j)
+			}
+		}
+		for a := 0; a < len(cols); a++ {
+			for b := a + 1; b < len(cols); b++ {
+				d := cols[b] - cols[a]
+
+				if i+d >= len(grid) {
+					break
+				}
+				if grid[i+d][cols[a]] && grid[i+d][cols[b]] {
+					total++
+				}
+			}
+		}
+	}
 	return total
 }
