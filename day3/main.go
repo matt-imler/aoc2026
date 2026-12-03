@@ -1,26 +1,27 @@
 package main
 
 import (
-	"bufio"
+	//"bufio"
 	"fmt"
 	"log"
 	"os"
+	"strings"
 )
 
 func readGrid(path string) ([][]bool, error) {
-	f, err := os.Open(path)
+	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	defer f.Close()
+	return parseGrid(string(data)), nil
+}
 
-	scanner := bufio.NewScanner(f)
-
+func parseGrid(input string) [][]bool {
 	var grid [][]bool
-	for scanner.Scan() {
-		line := scanner.Text()
+	for _, line := range strings.Split(input, "\n") {
+		line = strings.TrimSpace(line)
 		if line == "" {
-			continue //skip blank lines
+			continue
 		}
 		row := make([]bool, len(line))
 		for c := 0; c < len(line); c++ {
@@ -28,10 +29,7 @@ func readGrid(path string) ([][]bool, error) {
 		}
 		grid = append(grid, row)
 	}
-	if err := scanner.Err(); err != nil {
-		return nil, err
-	}
-	return grid, nil
+	return grid
 }
 
 func main() {
@@ -47,15 +45,40 @@ func main() {
 	rows, cols := len(grid), len(grid[0])
 	fmt.Println("grid size: ", rows, "x", cols)
 
-	//fmt.Println("Part 1:", part1(input))
-	//fmt.Println("Part 2:", part2(input))
+	fmt.Println("Part 1:", part1(grid))
+	fmt.Println("Part 2:", part2(grid))
 
 }
 
-func part1(input string) int {
+func part1(grid [][]bool) int {
 	return 0
 }
 
-func part2(input string) int {
+func part2(grid [][]bool) int {
 	return 0
+}
+
+func countSquares(grid [][]bool) int {
+	total := 0
+
+	for i := range grid {
+		dSlice := []int{}
+
+		for j := range grid[i] {
+			if grid[i][j] {
+				for k := j + 1; k < len(grid[i]); k++ {
+					if grid[i][k] {
+						dSlice = append(dSlice, k-j)
+					}
+				}
+				for _, d := range dSlice {
+					if grid[i+d][j] && grid[i+d][j+d] {
+						total++
+					}
+				}
+			}
+		}
+	}
+
+	return total
 }
