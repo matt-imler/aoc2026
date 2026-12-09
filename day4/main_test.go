@@ -8,15 +8,19 @@ import (
 
 // Put EVERY example from the puzzle in these tables.
 // Run one case: go test -run 'TestPart1/example_1' -v
+/*
 func TestPart1(t *testing.T) {
 	tests := []struct {
 		name  string
 		input string
 		want  int
 	}{
-		{"example 1", `
-			paste example here
-		`, 0},
+		{"example 1", `rgbrgbrgbr`, 3},
+		{"example 2", `?rv`, 2},
+		{"example 3", `o??v???y`, 5},
+		{"example 4", `??bg?v??`, 4},
+		{"example 5", `??b?????`, 1},
+		{"example 6", `???`, 1},
 	}
 
 	for _, tt := range tests {
@@ -26,6 +30,43 @@ func TestPart1(t *testing.T) {
 				t.Errorf("part1() = %d, want %d\ninput:\n%s", got, tt.want, tt.input)
 			}
 		})
+	}
+}
+*/
+
+func TestMinInstructions(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  int
+	}{
+		{"example 1", "rgbrgbrgbr", 3},
+		{"example 2", "?rv", 2},
+		{"example 3", "o??v???y", 5},
+		{"example 4", "??bg?v??", 4},
+		{"example 5", "??b?????", 1},
+		{"example 6", "???", 1},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := minInstructions(tt.input); got != tt.want {
+				t.Errorf("minInstructions(%q) = %d, want %d", tt.input, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestPart1(t *testing.T) {
+	input := `
+rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+`
+	if got := part1(strings.TrimSpace(input)); got != 16 {
+		t.Errorf("part1() = %d, want 16", got)
 	}
 }
 
