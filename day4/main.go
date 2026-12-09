@@ -43,8 +43,6 @@ func parse(input string) []string {
 }
 
 func minInstructions(barcode string) int {
-	//bLetters := "roygbv"
-	//var total int
 	lMap := make(map[rune]bool)
 
 	for _, c := range barcode {
@@ -66,7 +64,6 @@ outer:
 	for k := uL; k <= len(barcode); k++ {
 		box := buf[:k]
 		clear(box)
-		//flag := false
 
 		for i := 0; i < len(barcode); i++ {
 			if barcode[i] == '?' {
