@@ -23,7 +23,7 @@ func main() {
 }
 
 func part1(input string) int {
-	barcodes := parse(input)
+	barcodes := parse1(input)
 
 	total := 0
 	for _, i := range barcodes {
@@ -34,12 +34,15 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
-	// TODO
-	return 0
+	return minInstructions(parse2(input))
 }
 
-func parse(input string) []string {
+func parse1(input string) []string {
 	return strings.Fields(input)
+}
+
+func parse2(input string) string {
+	return strings.Join(strings.Fields(input), "")
 }
 
 func minInstructions(barcode string) int {
